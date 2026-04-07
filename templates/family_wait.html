@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Family Waiting</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+<h2>Waiting for ICU Approval...</h2>
+<button onclick="sendRequest()">Send ICU Request</button>
+
+<script>
+    const socket = io();
+
+    function sendRequest() {
+        socket.emit("family_request");
+    }
+
+    socket.on("approved", () => {
+        window.location.href = "/icu";
+    });
+</script>
+
+</body>
+</html>

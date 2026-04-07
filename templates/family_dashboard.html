@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Family Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .logout {
+            color: #fca5a5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .welcome {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #1e293b;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 25px;
+            transition: 0.3s;
+            background: #f8fafc;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(30,58,138,0.2);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #1e3a8a;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        /* 🔴 LINKS UNCHANGED */
+        .card a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            background: #1e40af;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Family Dashboard</h2>
+    <!-- 🔴 LINK SAME -->
+    <a href="/logout" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        👋 Welcome, Family Member  
+        <br>
+        You can request ICU access and monitor patient status from here.
+    </div>
+
+    <div class="actions">
+
+        <!-- 🔴 LINK SAME -->
+        <div class="card">
+            <h3>Request ICU Visit</h3>
+            <p>
+                Send a request to ICU staff for monitoring and virtual visit access.
+            </p>
+            <a href="/request-icu">Request ICU Visit</a>
+        </div>
+
+        <!-- 🔴 LINK SAME -->
+        <div class="card">
+            <h3>ICU Monitoring</h3>
+            <p>
+                View ICU monitoring and vitals after staff approval.
+            </p>
+            <a href="/icu">Open ICU Monitoring</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    ICU Virtual System © 2026
+</footer>
+
+</body>
+</html>

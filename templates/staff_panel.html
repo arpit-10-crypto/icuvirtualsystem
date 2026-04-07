@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Panel</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+<h2>Staff ICU Requests</h2>
+<ul id="requests"></ul>
+
+<script>
+    const socket = io();
+    socket.emit("staff_join");
+
+    socket.on("new_request", data => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            ${data.family_name}
+            <button onclick="accept(${data.family_id})">Accept</button>
+        `;
+        document.getElementById("requests").appendChild(li);
+    });
+
+    function accept(family_id) {
+        socket.emit("accept_request", { family_id });
+    }
+</script>
+
+</body>
+</html>

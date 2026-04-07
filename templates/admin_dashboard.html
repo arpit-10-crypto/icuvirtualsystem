@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | ICU Virtual System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #020617;
+            color: #e5e7eb;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #020617, #020617);
+            padding: 18px 40px;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            padding: 30px 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+        }
+
+        /* LEFT: CONTROL PANEL */
+        .panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #38bdf8;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #cbd5f5;
+            margin-bottom: 20px;
+        }
+
+        /* SYSTEM STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 18px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(56,189,248,0.12),
+                transparent
+            );
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .stat:hover::after {
+            opacity: 1;
+        }
+
+        .stat h3 {
+            margin: 0;
+            font-size: 15px;
+            color: #94a3b8;
+        }
+
+        .stat span {
+            display: block;
+            margin-top: 8px;
+            font-size: 26px;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+        /* RIGHT: ALERTS */
+        .alerts {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            animation: slideIn 1.2s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .alerts h2 {
+            margin-top: 0;
+            color: #facc15;
+        }
+
+        .alert {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            border: 1px solid;
+        }
+
+        .critical {
+            background: rgba(220,38,38,0.15);
+            border-color: #dc2626;
+            color: #fecaca;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 rgba(220,38,38,0.4); }
+            70% { box-shadow: 0 0 15px rgba(220,38,38,0.6); }
+            100% { box-shadow: 0 0 0 rgba(220,38,38,0.4); }
+        }
+
+        .warning {
+            background: rgba(250,204,21,0.15);
+            border-color: #facc15;
+            color: #fde68a;
+        }
+
+        .ok {
+            background: rgba(34,197,94,0.15);
+            border-color: #22c55e;
+            color: #bbf7d0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #94a3b8;
+            border-top: 1px solid #1e293b;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ICU Virtual System — Admin Control</h1>
+    <!-- 🔴 ROUTE UNCHANGED -->
+    <a href="/logout" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="grid">
+
+        <!-- LEFT PANEL -->
+        <div class="panel">
+            <h2>System Overview</h2>
+            <p class="info">
+                Administrative control panel displaying real-time system health
+                and ICU virtual infrastructure status.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>Active ICU Sessions</h3>
+                    <span>04</span>
+                </div>
+                <div class="stat">
+                    <h3>Connected Families</h3>
+                    <span>11</span>
+                </div>
+                <div class="stat">
+                    <h3>Online Staff</h3>
+                    <span>06</span>
+                </div>
+                <div class="stat">
+                    <h3>Pending Requests</h3>
+                    <span>03</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT ALERT PANEL -->
+        <div class="alerts">
+            <h2>System Alerts</h2>
+
+            <div class="alert critical">
+                🚨 ICU Network Load High – Monitoring Required
+            </div>
+
+            <div class="alert warning">
+                ⚠ One ICU Camera Stream Delayed
+            </div>
+
+            <div class="alert ok">
+                ✔ Database & Authentication Services Stable
+            </div>
+
+            <div class="alert ok">
+                ✔ Backup System Synced (Last sync: 2 min ago)
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    ICU Virtual System © 2026 — Administrative Area
+</footer>
+
+</body>
+</html>
+

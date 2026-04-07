@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Denied | ICU System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #7f1d1d, #991b1b);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .box {
+            background: rgba(0,0,0,0.3);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            font-size: 60px;
+            margin: 0;
+        }
+
+        h2 {
+            margin: 10px 0;
+            color: #fecaca;
+        }
+
+        p {
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #facc15;
+            color: #7f1d1d;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #fde047;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <div class="icon">🚫</div>
+        <h1>403</h1>
+        <h2>Access Denied</h2>
+
+        <p>
+            You are not authorized to access this ICU monitor.<br>
+            Please wait for staff approval or contact ICU staff.
+        </p>
+
+        <a href="/dashboard" class="btn">Go to Dashboard</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Dashboard | ICU Virtual System</title>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #020617;
+            color: white;
+        }
+
+        header {
+            padding: 15px 30px;
+            background: #020617;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #38bdf8;
+            margin: 0;
+        }
+
+        .logout {
+            color: #fca5a5;
+            text-decoration: none;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            background: #020617;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #38bdf8;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            padding: 8px 18px;
+            background: #22c55e;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .call {
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .pending { color: #facc15; }
+        .approved { color: #22c55e; }
+        .denied { color: #f87171; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ICU Staff Dashboard</h2>
+    <a href="/logout" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <!-- CREATE FAMILY -->
+    <div class="card">
+        <h3>Create Family ID</h3>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <p style="color:#22c55e;">{{ msg }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Family Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="text" name="password" required>
+
+            <button type="submit">Create Family</button>
+        </form>
+    </div>
+
+    <!-- INCOMING VIDEO CALLS -->
+    <div class="card">
+        <h3>Incoming Video Calls</h3>
+        <div id="calls">
+            <p>No incoming calls</p>
+        </div>
+    </div>
+
+    <!-- ICU ACCESS REQUESTS -->
+    <div class="card" style="grid-column: span 2;">
+        <h3>ICU Access Requests</h3>
+
+        {% for r in access_requests %}
+            <div class="call">
+                Family ID: {{ r.family_id }} <br>
+                Status:
+                {% if r.status == "pending" %}
+                    <span class="status pending">Pending</span>
+                    <br><br>
+                    <a href="/approve-icu/{{ r.family_id }}">
+                        <button>Approve ICU Access</button>
+                    </a>
+                {% elif r.status == "approved" %}
+                    <span class="status approved">Approved</span>
+                {% else %}
+                    <span class="status denied">Denied</span>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>No ICU requests found.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+    const socket = io();
+
+    // staff joins staff room
+    socket.emit("staff_join");
+
+    socket.on("incoming_call", data => {
+        const callsDiv = document.getElementById("calls");
+        callsDiv.innerHTML = "";
+
+        const div = document.createElement("div");
+        div.className = "call";
+        div.innerHTML = `
+            <b>Incoming Call</b><br>
+            Family: ${data.family_name}<br><br>
+            <button onclick="acceptCall('${data.room}')">Accept Call</button>
+        `;
+        callsDiv.appendChild(div);
+    });
+
+    function acceptCall(room) {
+        socket.emit("accept_call", { room });
+
+        // open Jitsi for staff
+        window.open(
+            "https://meet.jit.si/" + room,
+            "_blank"
+        );
+    }
+</script>
+
+</body>
+</html>
