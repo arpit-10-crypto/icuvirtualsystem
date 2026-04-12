@@ -10,6 +10,8 @@ from flask_login import (
 from flask_bcrypt import Bcrypt
 from flask_socketio import SocketIO, emit, join_room
 from dotenv import load_dotenv
+
+# ✅ Load .env
 load_dotenv()
 
 try:
@@ -33,7 +35,12 @@ bcrypt = Bcrypt(app)
 if _HAS_MIGRATE:
     migrate = Migrate(app, db)
 
-socketio = SocketIO(app, cors_allowed_origins="*")
+# ✅ IMPORTANT: use gevent for Railway
+socketio = SocketIO(
+    app,
+    cors_allowed_origins="*",
+    async_mode="gevent"
+)
 
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
