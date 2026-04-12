@@ -43,17 +43,29 @@ socket.on("incoming_call", data => {
     document.getElementById("calls").appendChild(div);
 });
 
-function acceptCall(room){
+function acceptCall(room) {
+    console.log("Room:", room); // debug
+
     socket.emit("accept_call", { room });
 
-    document.getElementById("video").innerHTML = `
-        <iframe
-          src="https://meet.jit.si/${room}"
-          allow="camera; microphone; fullscreen"
-          style="width:100%; height:400px; border:none;"
-        ></iframe>
-    `;
+    document.getElementById("video").innerHTML = `<div id="jitsi-container"></div>`;
+
+    const script = document.createElement("script");
+    script.src = "https://meet.jit.si/external_api.js";
+    script.onload = () => {
+        const options = {
+            roomName: room,
+            width: "100%",
+            height: 500,
+            parentNode: document.querySelector("#jitsi-container"),
+        };
+
+        new JitsiMeetExternalAPI("meet.jit.si", options);
+    };
+
+    document.body.appendChild(script);
 }
+
 </script>
 
 </body>
