@@ -1,4 +1,5 @@
 import uuid
+import os
 from flask import Flask, render_template, request, redirect, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import (
@@ -8,18 +9,38 @@ from flask_login import (
 )
 from flask_bcrypt import Bcrypt
 from flask_socketio import SocketIO, emit, join_room
+from dotenv import load_dotenv
+
+# ✅ Load .env
+load_dotenv()
+
+try:
+    from flask_migrate import Migrate
+    _HAS_MIGRATE = True
+except:
+    Migrate = None
+    _HAS_MIGRATE = False
+
+from config import Config
 
 # -------------------------------------------------
 # APP CONFIG
 # -------------------------------------------------
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "icu-secret-key"
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///icu.db"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config.from_object(Config)
 
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
-socketio = SocketIO(app, cors_allowed_origins="*")
+
+if _HAS_MIGRATE:
+    migrate = Migrate(app, db)
+
+# ✅ IMPORTANT: use gevent for Railway
+socketio = SocketIO(
+    app,
+    cors_allowed_origins="*",
+    async_mode="gevent"
+)
 
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
@@ -28,18 +49,32 @@ login_manager.login_view = "login"
 # MODELS
 # -------------------------------------------------
 class User(UserMixin, db.Model):
+    __tablename__ = "user"
+
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(50), unique=True, nullable=False)
     password = db.Column(db.String(200), nullable=False)
     role = db.Column(db.String(20), nullable=False)
-    # admin | staff | family
+
+    # relationship
+    access_requests = db.relationship('ICUAccess', backref='user', lazy=True)
 
 
 class ICUAccess(db.Model):
+    __tablename__ = "icu_access"
+
     id = db.Column(db.Integer, primary_key=True)
-    family_id = db.Column(db.Integer, nullable=False)
-    status = db.Column(db.String(20), default="pending")
-    # pending | approved | denied
+
+    family_id = db.Column(
+        db.Integer,
+        db.ForeignKey('user.id'),
+        nullable=False
+    )
+
+    status = db.Column(
+        db.String(20),
+        default="pending"
+    )
 
 
 # -------------------------------------------------
@@ -221,8 +256,7 @@ def icu():
 # -------------------------------------------------
 # SOCKET.IO – VIDEO CALL FLOW
 # -------------------------------------------------
-active_calls = {}  # family_id -> room_name
-
+active_calls = {}
 
 @socketio.on("staff_join")
 def staff_join():
@@ -255,20 +289,17 @@ def accept_call(data):
     emit("start_call", {"room": room}, broadcast=True)
 
 
-import os
-
 # -------------------------------------------------
 # RUN
 # -------------------------------------------------
 if __name__ == "__main__":
     with app.app_context():
-        db.create_all()          # ensure DB exists
-        create_default_users()   # admin & staff auto-create
+        db.create_all()
+        create_default_users()
 
     socketio.run(
         app,
         host="0.0.0.0",
         port=int(os.environ.get("PORT", 5000)),
-        debug=True
+        debug=False
     )
-

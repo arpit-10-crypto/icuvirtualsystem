@@ -1,6 +1,9 @@
-flask
-flask-login
-flask-bcrypt
-flask-sqlalchemy
-flask-socketio
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-Bcrypt
+Flask-SocketIO
+psycopg2-binary
+gunicorn
 eventlet
+python-dotenv
