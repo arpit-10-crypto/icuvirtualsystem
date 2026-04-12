@@ -10,7 +10,6 @@ from flask_login import (
 from flask_bcrypt import Bcrypt
 from flask_socketio import SocketIO, emit, join_room
 from dotenv import load_dotenv
-
 # ✅ Load .env
 load_dotenv()
 
